@@ -75,8 +75,3 @@ Se abrió `http://web.neira.lab` desde Windows. Se ve el título JUSTIN NEIRA y 
 - **Problema:** tras copiar la carpeta de la página de prueba, `grep` respondió `No existe el fichero o el directorio` para `/var/www/html/index.html`.
 - **Causa:** `ls -l` mostró que `index.html` era un enlace simbólico (`lrwxrwxrwx`) hacia `../../testpage/index.html`, copiado tal cual y roto en esa ruta.
 - **Solución:** se eliminó el enlace y se copió el archivo real desde `/usr/share/testpage/index.html`. Quedó como archivo regular (`-rw-r--r--`).
-
-### Incidente 2: logo mal ubicado
-- **Problema:** el logo quedó flotando sobre la página, se movía al redimensionar la ventana y se veía pequeño.
-- **Causa:** se había usado `position:absolute`, y la edición manual con `nano` partió la línea larga del logo de CentOS (base64), que se mostró como imagen rota.
-- **Solución:** se restauró la página original y se insertó el logo con `sed` dentro del `<nav>` de la cabecera. Se recortaron los bordes transparentes de la imagen y se fijó su altura en 38 px.
