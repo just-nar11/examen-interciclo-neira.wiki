@@ -80,5 +80,3 @@ ssh nei-rj11@ssh.neira.lab -p 2222
 ### Verificación en el servidor
 `ss -tlnp | grep sshd` muestra a `sshd` escuchando únicamente en el puerto 2222.
 
-### Incidente
-(Agrega aquí un error real que hayas tenido con SSH. Si no tuviste ninguno, remite a los incidentes de `00-Entorno-Base` y `02-HTTPD`.)
